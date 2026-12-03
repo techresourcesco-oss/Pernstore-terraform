@@ -259,12 +259,13 @@ module "backend_service" {
   service_registry_arn  = aws_service_discovery_service.backend.arn
   target_group_arn      = var.enable_backend_service ? module.alb.backend_target_group_arn : null
   container_environment = {
-    PORT          = tostring(var.backend_container_port)
-    NODE_ENV      = "production"
-    POSTGRES_HOST = module.rds.db_instance_address
-    POSTGRES_PORT = tostring(module.rds.db_instance_port)
-    POSTGRES_USER = module.rds.db_username
-    POSTGRES_DB   = module.rds.db_name
+    PORT                            = tostring(var.backend_container_port)
+    NODE_ENV                        = "production"
+    NEW_RELIC_DEMO_TRIGGERS_ENABLED = "true"
+    POSTGRES_HOST                   = module.rds.db_instance_address
+    POSTGRES_PORT                   = tostring(module.rds.db_instance_port)
+    POSTGRES_USER                   = module.rds.db_username
+    POSTGRES_DB                     = module.rds.db_name
   }
   secrets = {
     POSTGRES_PASSWORD = "${module.rds.db_master_password_secret_arn}:password::"

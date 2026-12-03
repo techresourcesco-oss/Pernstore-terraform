@@ -166,6 +166,8 @@ jobs:
           file: ./server/Dockerfile
           push: true
           tags: ${{ steps.ecr_login.outputs.registry }}/${{ env.BACKEND_ECR_REPO }}:${{ github.sha }}
+          build-args: |
+            NEXUS_AUTH_BASE64=${{ secrets.NEXUS_AUTH_BASE64 }}
 
       # Pass the full ECR URI to migration and deployment jobs.
       - name: Set the backend image URI for deployment
@@ -232,3 +234,6 @@ jobs:
           IMAGE_URI: ${{ needs.build-backend.outputs.image_uri }}
           AWS_REGION: ${{ env.AWS_REGION }}
         run: bash .github/scripts/deploy-ecs-service.sh
+
+
+

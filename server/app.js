@@ -10,6 +10,7 @@ const unknownEndpoint = require("./middleware/unKnownEndpoint");
 const { handleError } = require("./helpers/error");
 const { logger } = require("./utils/logger");
 const client = require('prom-client');
+const isNumber = require('is-number');
 
 const app = express();
 
@@ -83,6 +84,14 @@ app.use("/api", routes);
 app.get("/loaderio-a48a4517d6cd80be8be7e3aa57e76ddb.txt", (req, res) => {
   res.type("text/plain");
   res.send("loaderio-a48a4517d6cd80be8be7e3aa57e76ddb");
+});
+app.get('/api/test-nexus', (req, res) => {
+  const input = req.query.val ?? '42';
+  res.json({
+    message: 'Loaded from private Nexus registry',
+    input,
+    isNumber: isNumber(input),
+  });
 });
 app.get("/", (req, res) =>
   res.send("<h1 style='text-align: center'>E-COMMERCE API</h1>")
